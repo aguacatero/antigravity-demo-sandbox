@@ -1,5 +1,5 @@
 import unittest
-from calc import add, clamp
+from calc import add, clamp, safe_divide
 
 
 class TestCalc(unittest.TestCase):
@@ -12,6 +12,13 @@ class TestCalc(unittest.TestCase):
         self.assertEqual(clamp(12.0, 0.0, 10.0), 10.0)
         with self.assertRaises(ValueError):
             clamp(1.0, 5.0, 2.0)
+
+
+class TestSafeDivide(unittest.TestCase):
+    def test_safe_divide(self) -> None:
+        self.assertEqual(safe_divide(10.0, 2.0), 5.0)
+        with self.assertRaises(ZeroDivisionError):
+            safe_divide(1.0, 0.0)
 
 
 if __name__ == "__main__":
